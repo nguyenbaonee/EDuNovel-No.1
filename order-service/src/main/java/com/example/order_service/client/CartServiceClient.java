@@ -16,7 +16,7 @@ public class CartServiceClient {
     private final String cartServiceUrl;
 
     public CartServiceClient(RestTemplate restTemplate,
-                             @Value("${services.cart.url:http://localhost:8082/carts/}") String cartServiceUrl) {
+                             @Value("${services.cart.url:http://localhost:8099/carts/}") String cartServiceUrl) {
         this.restTemplate = restTemplate;
         this.cartServiceUrl = cartServiceUrl;
         System.out.println("CartServiceClient initialized with URL: " + cartServiceUrl);
@@ -29,7 +29,7 @@ public class CartServiceClient {
     public CartResponse getCartByUserId(String userId) {
         try {
             System.out.println("\n🛒 CART SERVICE - Fetching cart for user: " + userId);
-            String url = cartServiceUrl + userId;
+            String url = cartServiceUrl + "by-user/" + userId;
             System.out.println("Full request URL: " + url);
 
             // Direct response without wrapper

@@ -25,7 +25,7 @@ public class CartItem {
 
     Long courseId;
 
-    BigDecimal price;
+    Long price;
 
     @Column(name = "created_at")
     LocalDateTime createdAt;

@@ -1,23 +1,23 @@
-19:42:35.212 INFO  c.e.n.NotificationApplication - Starting NotificationApplication using Java 21.0.5 with PID 25315 (/Users/macbookairm3/Documents/EDuNovel-No.1/notification/target/classes started by macbookairm3 in /Users/macbookairm3/Documents/EDuNovel-No.1)
-19:42:35.213 INFO  c.e.n.NotificationApplication - No active profile set, falling back to 1 default profile: "default"
-19:42:36.100 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-19:42:36.114 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 JPA repository interfaces.
-19:42:36.863 INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat initialized with port 3333 (http)
-19:42:36.874 INFO  o.a.c.h.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-3333"]
-19:42:36.875 INFO  o.a.c.c.StandardService - Starting service [Tomcat]
-19:42:36.875 INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
-19:42:36.935 INFO  o.a.c.c.C.[.[.[/] - Initializing Spring embedded WebApplicationContext
-19:42:36.935 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1685 ms
-19:42:37.352 INFO  o.h.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
-19:42:37.382 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
-19:42:37.477 INFO  c.z.h.HikariDataSource - HikariPool-1 - Starting...
-19:42:37.715 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-19:42:38.249 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-19:42:38.259 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-19:42:39.791 INFO  o.s.b.a.e.w.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
-19:42:39.883 INFO  o.a.c.h.Http11NioProtocol - Starting ProtocolHandler ["http-nio-3333"]
-19:42:39.899 INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat started on port 3333 (http) with context path '/'
-19:42:39.938 INFO  o.a.k.c.c.ConsumerConfig - ConsumerConfig values: 
+00:26:08.058 INFO  c.e.n.NotificationApplication - Starting NotificationApplication using Java 21.0.5 with PID 11233 (/Users/macbookairm3/Documents/EDuNovel-No.1/notification/target/classes started by macbookairm3 in /Users/macbookairm3/Documents/EDuNovel-No.1)
+00:26:08.068 INFO  c.e.n.NotificationApplication - No active profile set, falling back to 1 default profile: "default"
+00:26:08.849 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+00:26:08.863 INFO  o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 4 ms. Found 0 JPA repository interfaces.
+00:26:09.486 INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat initialized with port 3333 (http)
+00:26:09.497 INFO  o.a.c.h.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-3333"]
+00:26:09.499 INFO  o.a.c.c.StandardService - Starting service [Tomcat]
+00:26:09.499 INFO  o.a.c.c.StandardEngine - Starting Servlet engine: [Apache Tomcat/10.1.34]
+00:26:09.545 INFO  o.a.c.c.C.[.[.[/] - Initializing Spring embedded WebApplicationContext
+00:26:09.545 INFO  o.s.b.w.s.c.ServletWebServerApplicationContext - Root WebApplicationContext: initialization completed in 1443 ms
+00:26:09.825 INFO  o.h.Version - HHH000412: Hibernate ORM core version 6.5.3.Final
+00:26:09.853 INFO  o.h.c.i.RegionFactoryInitiator - HHH000026: Second-level cache disabled
+00:26:09.960 INFO  c.z.h.HikariDataSource - HikariPool-1 - Starting...
+00:26:10.207 INFO  o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+00:26:10.529 INFO  o.h.e.t.j.p.i.JtaPlatformInitiator - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+00:26:10.533 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+00:26:11.611 INFO  o.s.b.a.e.w.EndpointLinksResolver - Exposing 1 endpoint beneath base path '/actuator'
+00:26:11.727 INFO  o.a.c.h.Http11NioProtocol - Starting ProtocolHandler ["http-nio-3333"]
+00:26:11.744 INFO  o.s.b.w.e.t.TomcatWebServer - Tomcat started on port 3333 (http) with context path '/'
+00:26:11.784 INFO  o.a.k.c.c.ConsumerConfig - ConsumerConfig values: 
 	allow.auto.create.topics = true
 	auto.commit.interval.ms = 5000
 	auto.include.jmx.reporter = true
@@ -115,46 +115,23 @@
 	ssl.truststore.type = JKS
 	value.deserializer = class org.springframework.kafka.support.serializer.JsonDeserializer
 
-19:42:39.982 INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
-19:42:40.050 INFO  o.a.k.c.u.AppInfoParser - Kafka version: 3.7.2
-19:42:40.050 INFO  o.a.k.c.u.AppInfoParser - Kafka commitId: 79a8f2b5f44f9d5a
-19:42:40.050 INFO  o.a.k.c.u.AppInfoParser - Kafka startTimeMs: 1764592960049
-19:42:40.061 INFO  o.a.k.c.c.i.LegacyKafkaConsumer - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Subscribed to topic(s): send-noti-group
-19:42:40.096 INFO  c.e.n.NotificationApplication - Started NotificationApplication in 5.429 seconds (process running for 6.926)
-19:42:40.389 INFO  o.a.c.c.C.[.[.[/] - Initializing Spring DispatcherServlet 'dispatcherServlet'
-19:42:40.389 INFO  o.s.w.s.DispatcherServlet - Initializing Servlet 'dispatcherServlet'
-19:42:40.389 INFO  c.z.h.HikariDataSource - HikariPool-1 - Starting...
-19:42:40.392 INFO  o.s.w.s.DispatcherServlet - Completed initialization in 3 ms
-19:42:40.479 INFO  o.a.k.c.Metadata - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Cluster ID: pvRhDlkCTd-E7gK1mEOJ5A
-19:42:40.483 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
-19:42:40.485 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] (Re-)joining group
-19:42:40.510 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Request joining group due to: need to re-join with the given member-id: consumer-notification-group-1-397e1357-92e1-4899-b59d-de16946e7ffa
-19:42:40.510 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] (Re-)joining group
-19:42:43.579 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Successfully joined group with generation Generation{generationId=15, memberId='consumer-notification-group-1-397e1357-92e1-4899-b59d-de16946e7ffa', protocol='range'}
-19:42:43.584 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Finished assignment for group at generation 15: {consumer-notification-group-1-397e1357-92e1-4899-b59d-de16946e7ffa=Assignment(partitions=[send-noti-group-0])}
-19:42:43.645 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Successfully synced group in generation Generation{generationId=15, memberId='consumer-notification-group-1-397e1357-92e1-4899-b59d-de16946e7ffa', protocol='range'}
-19:42:43.645 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Notifying assignor about the new Assignment(partitions=[send-noti-group-0])
-19:42:43.649 INFO  o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Adding newly assigned partitions: send-noti-group-0
-19:42:43.669 INFO  o.a.k.c.c.i.ConsumerUtils - Setting offset for partition send-noti-group-0 to the committed offset FetchPosition{offset=18, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=10}}
-19:42:43.670 INFO  o.s.k.l.KafkaMessageListenerContainer - notification-group: partitions assigned: [send-noti-group-0]
-19:51:40.681 INFO  o.a.k.c.NetworkClient - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Node -1 disconnected.
-20:01:40.471 INFO  o.a.k.c.NetworkClient - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Node -1 disconnected.
-20:40:17.091 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Group coordinator localhost:9092 (id: 2147483646 rack: null) is unavailable or invalid due to cause: session timed out without receiving a heartbeat response. isDisconnected: false. Rediscovery will be attempted.
-20:40:17.134 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Requesting disconnect from last known coordinator localhost:9092 (id: 2147483646 rack: null)
-20:40:17.143 INFO  o.a.k.c.NetworkClient - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Client requested disconnect from node 2147483646
-20:40:17.314 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
-22:53:49.807 INFO  o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Revoke previously assigned partitions send-noti-group-0
-22:53:49.818 INFO  o.s.k.l.KafkaMessageListenerContainer - notification-group: partitions revoked: [send-noti-group-0]
-22:53:49.823 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Member consumer-notification-group-1-397e1357-92e1-4899-b59d-de16946e7ffa sending LeaveGroup request to coordinator localhost:9092 (id: 2147483646 rack: null) due to the consumer unsubscribed from all topics
-22:53:49.840 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
-22:53:49.840 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Request joining group due to: consumer pro-actively leaving the group
-22:53:49.840 INFO  o.a.k.c.c.i.LegacyKafkaConsumer - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Unsubscribed all topics or patterns and assigned partitions
-22:53:49.852 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Resetting generation and member id due to: consumer pro-actively leaving the group
-22:53:49.853 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Request joining group due to: consumer pro-actively leaving the group
-22:53:50.226 INFO  o.a.k.c.m.Metrics - Metrics scheduler closed
-22:53:50.226 INFO  o.a.k.c.m.Metrics - Closing reporter org.apache.kafka.common.metrics.JmxReporter
-22:53:50.226 INFO  o.a.k.c.m.Metrics - Closing reporter org.apache.kafka.common.telemetry.internals.ClientTelemetryReporter
-22:53:50.226 INFO  o.a.k.c.m.Metrics - Metrics reporters closed
-22:53:50.240 INFO  o.a.k.c.u.AppInfoParser - App info kafka.consumer for consumer-notification-group-1 unregistered
-22:53:50.248 INFO  o.s.k.l.KafkaMessageListenerContainer - notification-group: Consumer stopped
-22:53:50.274 INFO  o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+00:26:11.826 INFO  o.a.k.c.t.i.KafkaMetricsCollector - initializing Kafka metrics collector
+00:26:11.902 INFO  o.a.k.c.u.AppInfoParser - Kafka version: 3.7.2
+00:26:11.902 INFO  o.a.k.c.u.AppInfoParser - Kafka commitId: 79a8f2b5f44f9d5a
+00:26:11.902 INFO  o.a.k.c.u.AppInfoParser - Kafka startTimeMs: 1764609971901
+00:26:11.913 INFO  o.a.k.c.c.i.LegacyKafkaConsumer - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Subscribed to topic(s): send-noti-group
+00:26:11.955 INFO  c.e.n.NotificationApplication - Started NotificationApplication in 4.454 seconds (process running for 6.264)
+00:26:12.204 INFO  o.a.k.c.Metadata - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Cluster ID: pvRhDlkCTd-E7gK1mEOJ5A
+00:26:12.206 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Discovered group coordinator localhost:9092 (id: 2147483646 rack: null)
+00:26:12.208 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] (Re-)joining group
+00:26:12.227 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Request joining group due to: need to re-join with the given member-id: consumer-notification-group-1-8094533b-4588-4caa-b53d-130861bc44c2
+00:26:12.228 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] (Re-)joining group
+00:26:15.269 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Successfully joined group with generation Generation{generationId=17, memberId='consumer-notification-group-1-8094533b-4588-4caa-b53d-130861bc44c2', protocol='range'}
+00:26:15.275 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Finished assignment for group at generation 17: {consumer-notification-group-1-8094533b-4588-4caa-b53d-130861bc44c2=Assignment(partitions=[send-noti-group-0])}
+00:26:15.340 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Successfully synced group in generation Generation{generationId=17, memberId='consumer-notification-group-1-8094533b-4588-4caa-b53d-130861bc44c2', protocol='range'}
+00:26:15.341 INFO  o.a.k.c.c.i.ConsumerCoordinator - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Notifying assignor about the new Assignment(partitions=[send-noti-group-0])
+00:26:15.342 INFO  o.a.k.c.c.i.ConsumerRebalanceListenerInvoker - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Adding newly assigned partitions: send-noti-group-0
+00:26:15.366 INFO  o.a.k.c.c.i.ConsumerUtils - Setting offset for partition send-noti-group-0 to the committed offset FetchPosition{offset=18, offsetEpoch=Optional.empty, currentLeader=LeaderAndEpoch{leader=Optional[localhost:9092 (id: 1 rack: null)], epoch=12}}
+00:26:15.367 INFO  o.s.k.l.KafkaMessageListenerContainer - notification-group: partitions assigned: [send-noti-group-0]
+00:35:12.434 INFO  o.a.k.c.NetworkClient - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Node -1 disconnected.
+00:45:10.468 INFO  o.a.k.c.NetworkClient - [Consumer clientId=consumer-notification-group-1, groupId=notification-group] Node -1 disconnected.

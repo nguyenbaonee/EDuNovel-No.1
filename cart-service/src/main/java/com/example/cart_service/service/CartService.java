@@ -51,8 +51,7 @@ public class CartService {
      * Lấy giỏ hàng của user hiện tại (từ SecurityContext)
      */
     @Transactional(readOnly = true)
-    public CartResponse getCurrentUserCart() {
-        String userId = getCurrentUserId();
+    public CartResponse getCurrentUserCart(String userId) {
         log.info("Getting cart for userId: {}", userId);
 
         Cart cart = cartRepository.findByUserId(userId)
@@ -64,12 +63,6 @@ public class CartService {
 
     @Transactional
     public CartResponse addItemToCart(AddItemRequest request) {
-        String userId = getCurrentUserId();
-        log.info("=== ADDING ITEM TO CART ===");
-        log.info("UserId: {}", userId);
-        log.info("ProductId: {}", request.getCourseId());
-
-        // Fetch product information
         CourseResponse product = null;
         try {
             log.info("Calling productFeignClient.getProduct()");
@@ -92,8 +85,8 @@ public class CartService {
         }
 
         // Get or create cart
-        Cart cart = cartRepository.findByUserId(userId)
-                .orElse(Cart.builder().userId(userId).items(new ArrayList<>()).build());
+        Cart cart = cartRepository.findByUserId(request.getUserId())
+                .orElse(Cart.builder().userId(request.getUserId()).items(new ArrayList<>()).build());
 
         // Check if item already exists in cart
         Optional<CartItem> existingItem = cart.getItems().stream()
@@ -151,9 +144,7 @@ public class CartService {
      * Xóa sản phẩm khỏi giỏ hàng của user hiện tại
      */
     @Transactional
-    public void removeItemFromCart(Long productId) {
-        String userId = getCurrentUserId();
-        log.info("Removing item from cart for userId: {}, productId: {}", userId, productId);
+    public void removeItemFromCart(String userId, Long productId) {
 
         Cart cart = cartRepository.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("Cart not found"));
@@ -173,8 +164,7 @@ public class CartService {
      * Xóa toàn bộ giỏ hàng của user hiện tại
      */
     @Transactional
-    public void clearCart() {
-        String userId = getCurrentUserId();
+    public void clearCart(String userId) {
         log.info("Clearing cart for userId: {}", userId);
 
         Cart cart = cartRepository.findByUserId(userId)

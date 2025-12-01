@@ -126,7 +126,7 @@ public ResponseEntity<ApiResponse<CartResponse>> getCurrentUserCart(HttpServletR
      */
     @DeleteMapping("/items/{productId}")
     public ResponseEntity<ApiResponse<String>> removeItemFromCart(
-            @PathVariable String productId) {
+            @PathVariable Long productId) {
         
         log.info("=== REMOVE ITEM FROM CART ===");
         log.info("ProductId: {}", productId);

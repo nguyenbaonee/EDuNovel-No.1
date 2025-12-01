@@ -15,6 +15,5 @@ public class CartItemResponse {
     private String id;
     private Long courseId;
     private String courseName;
-    private BigDecimal price;
-    private BigDecimal subtotal;
+    private Long price;
 }

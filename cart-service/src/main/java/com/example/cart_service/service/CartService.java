@@ -1,10 +1,11 @@
 package com.example.cart_service.service;
 
-import com.example.cart_service.client.ProductFeignClient;
+import com.example.cart_service.client.CourseFeignClient;
 import com.example.cart_service.dto.request.AddItemRequest;
+import com.example.cart_service.dto.request.ApiResponse;
 import com.example.cart_service.dto.response.CartItemResponse;
 import com.example.cart_service.dto.response.CartResponse;
-import com.example.cart_service.dto.response.ProductResponse;
+import com.example.cart_service.dto.response.CourseResponse;
 import com.example.cart_service.entity.Cart;
 import com.example.cart_service.entity.CartItem;
 import com.example.cart_service.repository.CartItemRepository;
@@ -30,7 +31,7 @@ import java.util.stream.Collectors;
 public class CartService {
     private final CartRepository cartRepository;
     private final CartItemRepository cartItemRepository;
-    private final ProductFeignClient productFeignClient; 
+    private final CourseFeignClient courseFeignClient;
 
     /**
      * Lấy userId từ SecurityContext (được set bởi UserContextFilter)
@@ -53,35 +54,26 @@ public class CartService {
     public CartResponse getCurrentUserCart() {
         String userId = getCurrentUserId();
         log.info("Getting cart for userId: {}", userId);
-        
+
         Cart cart = cartRepository.findByUserId(userId)
                 .orElse(Cart.builder().userId(userId).items(new ArrayList<>()).build());
 
         return mapToCartResponse(cart);
     }
 
-    
+
     @Transactional
     public CartResponse addItemToCart(AddItemRequest request) {
         String userId = getCurrentUserId();
         log.info("=== ADDING ITEM TO CART ===");
         log.info("UserId: {}", userId);
         log.info("ProductId: {}", request.getCourseId());
-        log.info("Quantity: {}", request.getQuantity());
 
         // Fetch product information
-        ProductResponse product = null;
+        CourseResponse product = null;
         try {
             log.info("Calling productFeignClient.getProduct()");
-            var response = productFeignClient.getProduct(request.getCourseId());
-            
-            if (response != null && response.getResult() != null) {
-                product = response.getResult();
-                log.info("Product fetched successfully: {}", product.getName());
-            } else {
-                log.error("Product response is null");
-                throw new RuntimeException("Product not found");
-            }
+            product = courseFeignClient.getCourse(request.getCourseId());
 
         } catch (FeignException.ServiceUnavailable e) {
             log.error("Product service unavailable: {}", e.getMessage());
@@ -97,11 +89,6 @@ public class CartService {
         if (product == null) {
             log.error("Product is null");
             throw new RuntimeException("Product not found");
-        }
-
-        if (!product.isAvailable()) {
-            log.error("Product is not available");
-            throw new RuntimeException("Product is not available");
         }
 
         // Get or create cart
@@ -133,14 +120,14 @@ public class CartService {
 
         return mapToCartResponse(cart);
     }
- /**
+    /**
      * Cập nhật số lượng sản phẩm trong giỏ hàng của user hiện tại
      */
     @Transactional
     public CartResponse updateCartItem(String productId, Integer quantity) {
         String userId = getCurrentUserId();
         log.info("Updating cart item for userId: {}, productId: {}, quantity: {}", userId, productId, quantity);
-        
+
         Cart cart = cartRepository.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("Cart not found"));
 
@@ -159,20 +146,20 @@ public class CartService {
         cart = cartRepository.save(cart);
         return mapToCartResponse(cart);
     }
-    
+
     /**
      * Xóa sản phẩm khỏi giỏ hàng của user hiện tại
      */
     @Transactional
-    public void removeItemFromCart(String productId) {
+    public void removeItemFromCart(Long productId) {
         String userId = getCurrentUserId();
         log.info("Removing item from cart for userId: {}, productId: {}", userId, productId);
-        
+
         Cart cart = cartRepository.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("Cart not found"));
 
         boolean removed = cart.getItems().removeIf(item -> item.getCourseId().equals(productId));
-        
+
         if (removed) {
             cartRepository.save(cart);
             log.info("✅ Item removed from cart");
@@ -182,14 +169,14 @@ public class CartService {
         }
     }
 
-/**
+    /**
      * Xóa toàn bộ giỏ hàng của user hiện tại
      */
     @Transactional
     public void clearCart() {
         String userId = getCurrentUserId();
         log.info("Clearing cart for userId: {}", userId);
-        
+
         Cart cart = cartRepository.findByUserId(userId)
                 .orElseThrow(() -> new RuntimeException("Cart not found"));
 
@@ -204,9 +191,9 @@ public class CartService {
                 .map(this::mapToCartItemResponse)
                 .collect(Collectors.toList());
 
-        BigDecimal totalPrice = itemResponses.stream()
-                .map(CartItemResponse::getSubtotal)
-                .reduce(BigDecimal.ZERO, BigDecimal::add);
+        Long totalPrice = itemResponses.stream()
+                .map(CartItemResponse::getPrice)
+                .reduce(0L, Long::sum);
 
         return CartResponse.builder()
                 .id(cart.getId())
@@ -217,12 +204,9 @@ public class CartService {
     }
 
     private CartItemResponse mapToCartItemResponse(CartItem item) {
-        ProductResponse product = null;
+        CourseResponse product = null;
         try {
-             var response = productFeignClient.getProduct(item.getCourseId());
-            if (response != null && response.getResult() != null) {
-                product = response.getResult();
-            }
+            product = courseFeignClient.getCourse(item.getCourseId());
         } catch (Exception e) {
             log.error("Error fetching product for cart item: {}", e.getMessage());
             // Không throw exception, chỉ log lỗi

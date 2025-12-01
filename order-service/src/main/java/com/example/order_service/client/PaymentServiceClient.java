@@ -18,7 +18,7 @@ public class PaymentServiceClient {
     private final String paymentServiceUrl;
 
     public PaymentServiceClient(RestTemplate restTemplate,
-                                @Value("${services.payment.url:http://localhost:8086/payment}") String paymentServiceUrl) {
+                                @Value("${services.payment.url:http://localhost:8111/payment}") String paymentServiceUrl) {
         this.restTemplate = restTemplate;
         this.paymentServiceUrl = paymentServiceUrl;
         System.out.println("PaymentServiceClient initialized with URL: {}"+ paymentServiceUrl);

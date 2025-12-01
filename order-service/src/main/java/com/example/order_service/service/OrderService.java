@@ -51,30 +51,6 @@ public class OrderService {
                 throw new IllegalStateException("Cart is empty, cannot create an order");
             }
 
-            // 2. Kiểm tra sản phẩm trong giỏ hàng có tồn tại và có sẵn không
-            System.out.println("\n🔍 VALIDATING PRODUCTS IN CART...");
-            for (CartItemResponse cartItem : cart.getItems()) {
-                System.out.println("\n📦 CALLING PRODUCT SERVICE...");
-                System.out.println("URL: " + productServiceClient.getProductServiceUrl() + "/products/" + cartItem.getProductId());
-                ProductResponse product = productServiceClient.getProductById(cartItem.getProductId());
-                System.out.println("Product: " + product.getName() + " | Available: " + product.isAvailable() + " | Stock: " + product.getStockQuantity());
-
-                if (!product.isAvailable()) {
-                    System.out.println("❌ ERROR: Product is not available: " + product.getName());
-                    log.error("Product is not available: {}", product.getName());
-                    throw new IllegalStateException("Product is not available: " + product.getName());
-                }
-
-                if (product.getStockQuantity() < cartItem.getQuantity()) {
-                    System.out.println("❌ ERROR: Insufficient stock for product: " + product.getName());
-                    System.out.println("Available: " + product.getStockQuantity() + ", Requested: " + cartItem.getQuantity());
-                    log.error("Insufficient stock for product: {}. Available: {}, Requested: {}",
-                            product.getName(), product.getStockQuantity(), cartItem.getQuantity());
-                    throw new IllegalStateException("Insufficient stock for product: " + product.getName() +
-                            ". Available: " + product.getStockQuantity() + ", Requested: " + cartItem.getQuantity());
-                }
-            }
-
             // 3. Tạo đơn hàng mới
             System.out.println("\n📝 CREATING NEW ORDER...");
             String orderCode = generateOrderCode();
